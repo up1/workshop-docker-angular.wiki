@@ -28,3 +28,14 @@ $docker image build -t test:2.0 .
 ```
 $docker container run -p 9999:80 test:2.0
 ```
+
+## Working with database
+```
+$docker container run -d \
+	-e MYSQL_RANDOM_ROOT_PASSWORD=yes \
+	-e MYSQL_DATABASE=demo \
+    -e MYSQL_USER=user \
+	-e MYSQL_PASSWORD=pass \
+    -v xyz:/var/lib/mysql \
+	mysql:8.0.29
+```
